@@ -59,9 +59,13 @@ All numbers are in `outputs/results.json` and the CSVs in `outputs/`.
 
 ## Tableau dashboard
 
-`tableau/superstore_tableau_extract.csv` is the clean dataset used for the dashboard. It adds `discount_band` and `is_loss` columns. The dashboard shows profit by discount band, sub-category and state, and supports the 20% discount-cap recommendation.
+**[View the dashboard on Tableau Public](https://public.tableau.com/app/profile/jayati.paul/viz/SuperstoreDiscountProfitability/SuperstoreDiscountsabove20losemoney)**
 
-<!-- Add your Tableau Public link here, e.g. [View the dashboard](https://public.tableau.com/...) -->
+The dashboard shows:
+- **profit by discount band:** both bands above 20% are negative, together −$135K
+- **profit by sub-category:** Tables, Bookcases and Supplies are the only loss-makers
+
+Together they support the 20% discount-cap recommendation. It's built from `tableau/superstore_tableau_extract.csv`, the clean dataset with the `discount_band` and `is_loss` columns created in the SQL step.
 
 ## How to run
 
