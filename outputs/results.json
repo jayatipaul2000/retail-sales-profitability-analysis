@@ -1,0 +1,67 @@
+{
+  "raw_rows": 10800,
+  "clean_rows": 9994,
+  "cleaning_log": {
+    "valid": 9994,
+    "non_positive_sales": 269,
+    "non_positive_quantity": 269,
+    "missing_sales": 268
+  },
+  "exact_duplicates_kept": 17,
+  "overall": [
+    {
+      "orders": 9994,
+      "total_sales": 2297200.86,
+      "total_profit": 286397.02,
+      "margin_pct": 12.47
+    }
+  ],
+  "high_vs_normal_discount": [
+    {
+      "grp": "discount <= 20%",
+      "orders": 8601,
+      "sales": 1934430.71,
+      "profit": 421773.08,
+      "margin_pct": 21.8,
+      "pct_loss_orders": 6.1
+    },
+    {
+      "grp": "discount > 20%",
+      "orders": 1393,
+      "sales": 362770.15,
+      "profit": -135376.06,
+      "margin_pct": -37.32,
+      "pct_loss_orders": 96.8
+    }
+  ],
+  "discount_cap_scenario": [
+    {
+      "actual_profit": 286397.02,
+      "profit_without_deep_discount_orders": 421773.08,
+      "loss_from_deep_discounts": 135376.06
+    }
+  ],
+  "t_test_margin": {
+    "test": "Welch two-sample t-test on per-order profit margin",
+    "mean_margin_deep_discount": -0.7845,
+    "mean_margin_other": 0.2669,
+    "t_statistic": -59.61,
+    "p_value": 0.0,
+    "significant_at_0.001": true
+  },
+  "xgboost": {
+    "target": "order is loss-making (profit < 0)",
+    "loss_rate": 0.1872,
+    "test_size": 1999,
+    "roc_auc": 0.9881,
+    "loss_precision": 0.9083,
+    "loss_recall": 0.8476,
+    "top_shap_features": {
+      "discount": 3.6333999633789062,
+      "sub_category": 1.934499979019165,
+      "state": 0.5144000053405762,
+      "sales": 0.34299999475479126,
+      "quantity": 0.13109999895095825
+    }
+  }
+}
